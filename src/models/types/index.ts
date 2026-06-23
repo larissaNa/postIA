@@ -158,6 +158,7 @@ export interface CreatePostDTO {
   contentType: ContentType;
   topic: string;
   status: PostStatus;
+  rewrittenFromId?: string;
 }
 
 export interface UpdatePostDTO {
@@ -287,3 +288,260 @@ export interface Session {
 }
 
 export type Unsubscribe = () => void;
+
+// ============================================================
+// Types e Enums — Fase 2
+// ============================================================
+
+// Plataforma expandida com Threads
+export type PlatformV2 = 'instagram' | 'tiktok' | 'linkedin' | 'facebook' | 'twitter' | 'threads';
+
+// Tipos de conteúdo para versionamento
+export type ContentEntityType = 'post' | 'carousel' | 'story' | 'idea';
+
+// Ação de versionamento
+export type VersionAction = 'generated' | 'edited' | 'rewritten' | 'regenerated';
+
+// Tipo de job na fila
+export type GenerationJobType = 'carousel' | 'stories' | 'idea_bank' | 'rewrite' | 'planning';
+
+// Status do job
+export type GenerationJobStatus = 'pending' | 'processing' | 'completed' | 'failed';
+
+// Tipo de interação nos stories
+export type StoryInteractionType = 'poll' | 'question' | 'cta';
+
+// ============================================================
+// Entidades — Fase 2
+// ============================================================
+
+export interface CarouselSlide {
+  position: number; // 1-5
+  title: string;    // máx 80 chars
+  body: string;     // máx 300 chars
+}
+
+export interface Carousel {
+  id: string;
+  brandId: string;
+  userId: string;
+  theme: string;
+  slides: CarouselSlide[]; // exatamente 5 slides
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StoryInteractionPoll {
+  type: 'poll';
+  question: string;    // máx 140 chars
+  options: [string, string]; // exatamente 2, cada máx 25 chars
+}
+
+export interface StoryInteractionQuestion {
+  type: 'question';
+  question: string; // máx 140 chars
+}
+
+export interface StoryInteractionCTA {
+  type: 'cta';
+  text: string;        // máx 140 chars
+  buttonLabel: string; // máx 30 chars
+}
+
+export type StoryInteraction = StoryInteractionPoll | StoryInteractionQuestion | StoryInteractionCTA;
+
+export interface StoryItem {
+  position: number;
+  text: string;           // máx 280 chars
+  interaction: StoryInteraction;
+}
+
+export interface StorySequence {
+  id: string;
+  brandId: string;
+  userId: string;
+  theme: string;
+  storyCount: number; // 3-8
+  stories: StoryItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface IdeaItem {
+  title: string;       // máx 100 chars
+  description: string; // máx 200 chars
+  category: ContentType;
+}
+
+export interface IdeaBank {
+  id: string;
+  brandId: string;
+  userId: string;
+  periodDays: PlanPeriod;
+  quantity: number; // 10-50
+  ideas: IdeaItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BrandKnowledge {
+  id: string;
+  brandId: string;
+  description: string;
+  differentials: string;
+  products: string;
+  services: string;
+  faq: string;
+  competitors: string;
+  brandPersonality: string;
+  forbiddenTerms: string;
+  preferredTerms: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ContentVersion {
+  id: string;
+  contentType: ContentEntityType;
+  contentId: string;
+  versionNumber: number;
+  data: Record<string, unknown>;
+  action: VersionAction;
+  userId: string;
+  createdAt: string;
+}
+
+export interface GenerationJob {
+  id: string;
+  userId: string;
+  jobType: GenerationJobType;
+  status: GenerationJobStatus;
+  payload: Record<string, unknown>;
+  resultId: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  error: string | null;
+}
+
+// ============================================================
+// DTOs — Fase 2
+// ============================================================
+
+export interface GenerateCarouselParams {
+  brandId: string;
+  theme: string; // 3-500 chars
+}
+
+export interface GenerateStoryParams {
+  brandId: string;
+  theme: string;     // máx 500 chars
+  storyCount: number; // 3-8
+}
+
+export interface GenerateIdeaBankParams {
+  brandId: string;
+  periodDays: PlanPeriod;
+  quantity: number; // 10-50
+}
+
+export interface RewritePostParams {
+  postId: string;
+  targetPlatform: PlatformV2;
+}
+
+export interface GenerateSmartPlanningParams {
+  brandId: string;
+  objective: string;   // 10-1000 chars
+  postsCount: number;     // 5-30
+  carouselsCount: number; // 2-15
+  storiesCount: number;   // 2-15
+}
+
+export interface GeneratedCarouselContent {
+  slides: CarouselSlide[];
+}
+
+export interface GeneratedStoryContent {
+  stories: StoryItem[];
+}
+
+export interface GeneratedIdeaBankContent {
+  ideas: IdeaItem[];
+}
+
+export interface PlanningCalendarItem {
+  day: number; // 1-30
+  contentType: 'post' | 'carousel' | 'story';
+  title: string;
+  content: GeneratedPostContent | GeneratedCarouselContent | GeneratedStoryContent;
+}
+
+export interface GeneratedPlanningContent {
+  items: PlanningCalendarItem[];
+}
+
+export interface CreateCarouselDTO {
+  brandId: string;
+  theme: string;
+  slides: CarouselSlide[];
+}
+
+export interface UpdateCarouselDTO {
+  theme?: string;
+  slides?: CarouselSlide[];
+}
+
+export interface CreateStorySequenceDTO {
+  brandId: string;
+  theme: string;
+  storyCount: number;
+  stories: StoryItem[];
+}
+
+export interface UpdateStorySequenceDTO {
+  theme?: string;
+  stories?: StoryItem[];
+}
+
+export interface CreateIdeaBankDTO {
+  brandId: string;
+  periodDays: PlanPeriod;
+  quantity: number;
+  ideas: IdeaItem[];
+}
+
+export interface CreateBrandKnowledgeDTO {
+  brandId: string;
+  description: string;
+  differentials: string;
+  products: string;
+  services: string;
+  faq: string;
+  competitors: string;
+  brandPersonality: string;
+  forbiddenTerms: string;
+  preferredTerms: string;
+}
+
+export interface UpdateBrandKnowledgeDTO extends Partial<Omit<CreateBrandKnowledgeDTO, 'brandId'>> {}
+
+export interface CreateContentVersionDTO {
+  contentType: ContentEntityType;
+  contentId: string;
+  versionNumber: number;
+  data: Record<string, unknown>;
+  action: VersionAction;
+}
+
+export interface CreateGenerationJobDTO {
+  jobType: GenerationJobType;
+  payload: Record<string, unknown>;
+}
+
+export interface UpdateGenerationJobDTO {
+  status?: GenerationJobStatus;
+  resultId?: string | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  error?: string | null;
+}

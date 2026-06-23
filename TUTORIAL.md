@@ -184,18 +184,282 @@ A aplicação funciona em qualquer dispositivo:
 
 ---
 
+## 13. Brand Knowledge (Conhecimento da Marca)
+
+O Brand Knowledge permite que a IA conheça profundamente sua marca, gerando conteúdo muito mais personalizado.
+
+### Como configurar:
+
+1. Vá em **"Marcas"** no menu lateral
+2. Clique na marca desejada e acesse **"Brand Knowledge"** (ou navegue para `/brands/{id}/knowledge`)
+3. Preencha os 9 campos obrigatórios:
+   - **Descrição**: descrição detalhada da marca (10-2000 caracteres)
+   - **Diferenciais**: o que torna a marca única (10-1000 caracteres)
+   - **Produtos**: principais produtos oferecidos (10-1000 caracteres)
+   - **Serviços**: serviços prestados pela marca (10-1000 caracteres)
+   - **FAQ**: perguntas frequentes (10-2000 caracteres)
+   - **Concorrentes**: principais concorrentes (10-1000 caracteres)
+   - **Personalidade da Marca**: tom e personalidade (10-1000 caracteres)
+   - **Termos Proibidos**: palavras que NUNCA devem aparecer no conteúdo, separadas por vírgula (3-1000 caracteres)
+   - **Termos Preferidos**: palavras que devem ser priorizadas, separadas por vírgula (3-1000 caracteres)
+4. Clique em **"Criar Brand Knowledge"**
+
+### Para testar:
+
+1. Crie um Brand Knowledge com termos proibidos (ex: "barato, grátis, promoção")
+2. Gere um post ou carrossel para essa marca
+3. Verifique que os termos proibidos NÃO aparecem no conteúdo gerado
+4. Verifique que o tom e personalidade estão refletidos na geração
+
+> Se a marca já possui Brand Knowledge, o formulário carrega no modo de edição automaticamente.
+
+---
+
+## 14. Gerando Carrosséis
+
+1. No menu lateral, clique em **"Gerar Carrossel"**
+2. Preencha:
+   - **Marca**: selecione a marca
+   - **Tema**: sobre o que será o carrossel (3-500 caracteres)
+3. Clique em **"Gerar Carrossel"**
+4. Aguarde a IA processar
+5. O resultado mostra **5 slides** com estrutura narrativa:
+   - **Slide 1 — Gancho**: hook para capturar atenção
+   - **Slide 2 — Problema**: contextualização do problema
+   - **Slide 3 — Erro Comum**: erro que o público comete
+   - **Slide 4 — Solução**: resolução proposta
+   - **Slide 5 — CTA**: chamada para ação
+
+### Para testar:
+
+1. Gere um carrossel com tema curto (ex: "Marketing digital")
+2. Verifique que os 5 slides foram gerados com títulos e textos
+3. Tente um tema com menos de 3 caracteres — deve mostrar erro de validação
+4. Tente sem selecionar marca — deve mostrar erro de validação
+5. Clique em **"Gerar Novo Carrossel"** para gerar outra versão
+
+---
+
+## 15. Gerando Stories
+
+1. No menu lateral, clique em **"Gerar Stories"**
+2. Preencha:
+   - **Marca**: selecione a marca
+   - **Tema**: sobre o que serão os stories (máx. 500 caracteres)
+   - **Quantidade**: use o slider para escolher entre 3 e 8 stories
+3. Clique em **"Gerar Stories"**
+4. Cada story mostra:
+   - **Texto** do story
+   - **Interação** associada (pode ser um destes tipos):
+     - **Enquete**: pergunta + 2 opções de resposta
+     - **Caixa de Perguntas**: uma pergunta aberta
+     - **CTA**: texto + botão com label
+
+### Para testar:
+
+1. Gere com 3 stories (mínimo) e depois com 8 (máximo)
+2. Verifique que as interações são distribuídas (nem todos iguais)
+3. Verifique que cada story tem uma posição numerada (1, 2, 3...)
+4. Tente colocar quantidade fora do range (2 ou 9) — deve impedir
+
+---
+
+## 16. Banco de Ideias
+
+1. No menu lateral, clique em **"Banco de Ideias"**
+2. Preencha:
+   - **Marca**: selecione a marca
+   - **Período**: 7 dias, 15 dias ou 30 dias (botões de seleção)
+   - **Quantidade**: número de ideias entre 10 e 50
+3. Clique em **"Gerar Banco de Ideias"**
+4. Aguarde (pode demorar mais que o normal, uma mensagem especial aparece)
+5. As ideias aparecem em lista com:
+   - **Título** de cada ideia
+   - **Descrição** breve
+   - **Categoria** (badge colorido)
+
+### Filtro por categoria:
+
+- Use os botões **"Todas"**, **"Educativo"**, **"Venda"**, **"Storytelling"**, **"Autoridade"**, **"Engajamento"** para filtrar
+- O contador atualiza mostrando quantas ideias existem na categoria selecionada
+
+### Para testar:
+
+1. Gere 10 ideias para 7 dias
+2. Verifique que aparecem no mínimo 3 categorias diferentes
+3. Use o filtro de categoria e confirme que filtra corretamente
+4. Gere 50 ideias para 30 dias e verifique que todas são únicas (sem repetição)
+5. Tente quantidade abaixo de 10 ou acima de 50 — deve bloquear
+
+---
+
+## 17. Reescrita de Conteúdo
+
+Permite adaptar um post existente para outra plataforma, mantendo a essência mas ajustando formato e tom.
+
+1. No menu lateral, clique em **"Reescrever"**
+2. Preencha:
+   - **Post Original**: selecione um post existente da lista (mostra título + plataforma)
+   - **Plataforma de Destino**: escolha entre Instagram, TikTok, LinkedIn, Facebook, Twitter/X, Threads
+3. Clique em **"Reescrever Conteúdo"**
+4. O resultado mostra o post adaptado com:
+   - Link para o post original (com indicação da transformação: origem → destino)
+   - Título, Legenda, CTA, Hashtags e Sugestão Visual adaptados
+
+### Para testar:
+
+1. Gere primeiro um post para Instagram (via "Gerar Conteúdo")
+2. Na tela de Reescrita, selecione esse post
+3. Escolha "LinkedIn" como destino — note que "Instagram" aparece desabilitada no dropdown
+4. Verifique que o tom mudou (LinkedIn é mais formal, Instagram mais descontraído)
+5. Tente selecionar a mesma plataforma de origem — deve estar bloqueada
+6. Verifique na Biblioteca que um novo post foi criado com referência ao original
+
+---
+
+## 18. Histórico de Versões
+
+Todo conteúdo gerado (posts, carrosséis, stories) mantém um histórico de versões.
+
+### Como acessar:
+
+- Na Biblioteca, clique num post → vá em detalhes → acesse **"Histórico de Versões"**
+- URL: `/content/{tipo}/{id}/versions`
+
+### O que você vê:
+
+- Lista de versões ordenada da mais recente para a mais antiga
+- Cada versão mostra: **número**, **tipo de ação** (Gerado, Editado, Reescrito, Regenerado) e **data**
+- A versão mais recente é marcada como **"Atual"**
+
+### Restaurar uma versão anterior:
+
+1. Clique em **"Restaurar"** na versão desejada
+2. Um diálogo de confirmação aparece explicando que o conteúdo atual será substituído
+3. Confirme para restaurar — isso cria uma nova versão no histórico
+
+### Para testar:
+
+1. Gere um post, depois regenere-o (isso cria versão 1 e 2)
+2. Acesse o histórico e verifique que ambas versões aparecem
+3. Restaure a versão 1 — verifique que uma versão 3 foi criada com os dados da versão 1
+4. A versão 3 agora aparece como "Atual"
+
+---
+
+## 19. Fila de Geração
+
+Toda geração de conteúdo passa por uma fila que controla a concorrência (máximo 3 gerações simultâneas).
+
+1. No menu lateral, clique em **"Fila de Geração"**
+2. Você vê:
+   - **Contadores**: quantos jobs estão Pendentes e Processando
+   - **Lista de jobs**: cada um mostrando tipo, status, tempo e posição na fila
+
+### Status possíveis:
+
+| Status | Significado |
+|--------|-------------|
+| **Pendente** | Na fila, aguardando vez (mostra posição) |
+| **Processando** | Em execução agora (mostra indicador animado) |
+| **Concluído** | Finalizado com sucesso |
+| **Falhou** | Erro ocorreu (mostra mensagem de erro) |
+
+### Para testar:
+
+1. Gere vários conteúdos em sequência rápida (carrossel + stories + banco de ideias)
+2. Vá imediatamente para a Fila de Geração
+3. Verifique que no máximo 3 aparecem como "Processando"
+4. Os demais ficam como "Pendente" com posição na fila
+5. Aguarde e verifique que conforme um termina, o próximo inicia (FIFO)
+6. Se algum falhar, verifique que mostra a mensagem de erro
+
+---
+
+## 20. Planejamento Inteligente (IA)
+
+Gera automaticamente um calendário completo de 30 dias com posts, carrosséis e stories.
+
+1. No menu lateral, clique em **"Planejamento IA"**
+2. Preencha:
+   - **Marca**: selecione a marca
+   - **Objetivo de Marketing**: descreva o objetivo (10-1000 caracteres)
+   - **Posts**: quantidade de posts (5-30, padrão 10)
+   - **Carrosséis**: quantidade de carrosséis (2-15, padrão 5)
+   - **Stories**: quantidade de stories (2-15, padrão 5)
+3. Observe o **tempo estimado** atualizando em tempo real conforme altera as quantidades (fórmula: 15 segundos × total de itens)
+4. Clique em **"Gerar Planejamento"**
+5. Aguarde — um indicador de progresso mostra o tempo estimado
+6. Após concluir, os conteúdos são salvos individualmente na Biblioteca
+
+### Para testar:
+
+1. Gere com as quantidades mínimas (5 posts + 2 carrosséis + 2 stories = 9 itens)
+2. O tempo estimado deve mostrar ~2min 15s (9 × 15s)
+3. Verifique que o indicador de progresso aparece durante a geração
+4. Após gerar, vá na Biblioteca e confirme que os conteúdos foram salvos
+5. Tente um objetivo com menos de 10 caracteres — deve mostrar erro
+6. Tente posts acima de 30 — deve bloquear
+
+---
+
+## Pré-requisitos para Testar a Fase 2
+
+Antes de testar as novas funcionalidades, execute a migration no Supabase:
+
+### 1. Executar Migration no Supabase
+
+1. Acesse o painel do seu projeto Supabase
+2. Vá em **SQL Editor**
+3. Cole o conteúdo do arquivo `src/database/migration-phase2.sql`
+4. Execute o SQL
+5. Verifique que as novas tabelas foram criadas:
+   - `brand_knowledge`
+   - `carousels`
+   - `story_sequences`
+   - `idea_banks`
+   - `content_versions`
+   - `generation_jobs`
+
+### 2. Verificar alterações na tabela posts
+
+A migration adiciona a coluna `rewritten_from_id` à tabela `posts`. Verifique:
+- Vá em **Table Editor** → tabela `posts`
+- Confirme que a coluna `rewritten_from_id` existe (pode ser NULL)
+
+### 3. Ordem recomendada para testar
+
+```
+1. Executar migration SQL
+2. Cadastrar Brand Knowledge para uma marca existente
+3. Gerar um Carrossel (verifica Brand Knowledge + carrossel)
+4. Gerar Stories (verifica distribuição de interações)
+5. Gerar Banco de Ideias (verifica categorias + filtro)
+6. Reescrever um post (verifica adaptação cross-platform)
+7. Verificar Histórico de Versões (nos conteúdos gerados)
+8. Verificar Fila de Geração (gerar vários rapidamente)
+9. Gerar Planejamento Inteligente (verificar calendário)
+```
+
+---
+
 ## Dicas
 
 - Comece cadastrando pelo menos **1 marca** antes de gerar conteúdo
 - Quanto mais detalhado o **público-alvo** e **tom de voz**, melhor a IA gera
-- Use o **Planejamento** para ter uma visão macro antes de gerar posts individuais
+- Configure o **Brand Knowledge** para resultados ainda melhores — inclua termos proibidos e preferidos
+- Use o **Banco de Ideias** para ter inspiração antes de gerar posts individuais
+- Use o **Planejamento Inteligente** para gerar um mês inteiro de conteúdo de uma vez
+- A **Reescrita** permite reaproveitar conteúdo bom em outras plataformas sem esforço
+- Acompanhe a **Fila de Geração** quando fizer múltiplas gerações simultaneamente
+- O **Histórico de Versões** permite voltar atrás se uma regeneração não ficou boa
 - Organize seus posts no **Calendário** para manter uma rotina de publicação
 - Altere status para **"Pronto"** quando o conteúdo estiver aprovado para publicar
 
 ---
 
-## Resumo do Fluxo Ideal
+## Resumo do Fluxo Ideal (Completo)
 
 ```
-Cadastrar Marca → Gerar Plano → Gerar Posts → Organizar no Calendário → Publicar
+Cadastrar Marca → Brand Knowledge → Gerar Plano IA → Gerar Posts/Carrosséis/Stories → Reescrever para outras plataformas → Organizar no Calendário → Publicar
 ```

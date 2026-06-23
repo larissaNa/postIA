@@ -161,7 +161,7 @@ export function ContentPlanningPage() {
     defaultValues: {
       brandId: '',
       objective: '',
-      periodDays: '7' as unknown as number,
+      periodDays: '7',
     },
   });
 
@@ -174,7 +174,7 @@ export function ContentPlanningPage() {
         const plan = await generatePlan({
           brandId: data.brandId,
           objective: data.objective,
-          periodDays: data.periodDays as PlanPeriod,
+          periodDays: Number(data.periodDays) as PlanPeriod,
         });
         setGeneratedPlan(plan);
         setRetryCount(0);
@@ -203,7 +203,7 @@ export function ContentPlanningPage() {
       const plan = await generatePlan({
         brandId: values.brandId,
         objective: values.objective,
-        periodDays: values.periodDays as PlanPeriod,
+        periodDays: Number(values.periodDays) as PlanPeriod,
       });
       setGeneratedPlan(plan);
       setRetryCount(0);

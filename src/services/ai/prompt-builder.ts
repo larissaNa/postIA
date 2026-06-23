@@ -1,4 +1,4 @@
-import type { Brand, ContentType, Platform, PlanPeriod } from '../../models/types';
+import type { Brand, BrandKnowledge, ContentType, Platform, PlanPeriod } from '../../models/types';
 
 export interface PostPromptParams {
   brand: Brand;
@@ -6,12 +6,14 @@ export interface PostPromptParams {
   contentType: ContentType;
   topic: string;
   template: string;
+  brandKnowledge?: BrandKnowledge | null;
 }
 
 export interface ContentPlanPromptParams {
   brand: Brand;
   objective: string;
   periodDays: PlanPeriod;
+  brandKnowledge?: BrandKnowledge | null;
 }
 
 /**
@@ -29,13 +31,87 @@ function buildBrandContext(brand: Brand): string {
 }
 
 /**
+ * Constrói o contexto expandido de Brand Knowledge para inclusão em prompts.
+ * Incorpora os 9 campos: descrição, diferenciais, produtos, serviços, FAQ,
+ * concorrentes, personalidade da marca, termos proibidos e termos preferidos.
+ */
+function buildBrandKnowledgeContext(knowledge: BrandKnowledge): string {
+  const sections: string[] = [
+    `Descrição da Marca: ${knowledge.description}`,
+    `Diferenciais: ${knowledge.differentials}`,
+    `Produtos: ${knowledge.products}`,
+    `Serviços: ${knowledge.services}`,
+    `FAQ: ${knowledge.faq}`,
+    `Concorrentes: ${knowledge.competitors}`,
+    `Personalidade da Marca: ${knowledge.brandPersonality}`,
+  ];
+
+  return sections.join('\n');
+}
+
+/**
+ * Constrói as instruções de termos proibidos e preferidos.
+ * Termos são separados por vírgula no campo original.
+ */
+function buildTermsInstructions(knowledge: BrandKnowledge): string {
+  const instructions: string[] = [];
+
+  if (knowledge.forbiddenTerms && knowledge.forbiddenTerms.trim().length > 0) {
+    const forbidden = knowledge.forbiddenTerms
+      .split(',')
+      .map(term => term.trim())
+      .filter(term => term.length > 0);
+
+    if (forbidden.length > 0) {
+      instructions.push(`NUNCA use os seguintes termos: ${forbidden.join(', ')}`);
+    }
+  }
+
+  if (knowledge.preferredTerms && knowledge.preferredTerms.trim().length > 0) {
+    const preferred = knowledge.preferredTerms
+      .split(',')
+      .map(term => term.trim())
+      .filter(term => term.length > 0);
+
+    if (preferred.length > 0) {
+      instructions.push(`Priorize o uso dos seguintes termos quando contextualmente aplicável: ${preferred.join(', ')}`);
+    }
+  }
+
+  return instructions.join('\n');
+}
+
+/**
+ * Constrói o bloco completo de contexto da marca incluindo Brand Knowledge quando disponível.
+ * Mantém backward compatibility: se brandKnowledge for null/undefined, retorna apenas o contexto básico.
+ */
+export function buildFullBrandContext(brand: Brand, brandKnowledge?: BrandKnowledge | null): string {
+  const basicContext = buildBrandContext(brand);
+
+  if (!brandKnowledge) {
+    return basicContext;
+  }
+
+  const knowledgeContext = buildBrandKnowledgeContext(brandKnowledge);
+  const termsInstructions = buildTermsInstructions(brandKnowledge);
+
+  const parts = [basicContext, '', 'CONHECIMENTO PROFUNDO DA MARCA:', knowledgeContext];
+
+  if (termsInstructions.length > 0) {
+    parts.push('', 'RESTRIÇÕES DE TERMINOLOGIA:', termsInstructions);
+  }
+
+  return parts.join('\n');
+}
+
+/**
  * Constrói o prompt completo para geração de post individual.
  * Combina o template do tipo de conteúdo com o contexto da marca.
  */
 export function buildPostPrompt(params: PostPromptParams): string {
-  const { brand, platform, contentType, topic, template } = params;
+  const { brand, platform, contentType, topic, template, brandKnowledge } = params;
 
-  const brandContext = buildBrandContext(brand);
+  const brandContext = buildFullBrandContext(brand, brandKnowledge);
 
   return `${template}
 
@@ -73,9 +149,9 @@ REGRAS:
  * Combina contexto da marca com parâmetros de planejamento.
  */
 export function buildContentPlanPrompt(params: ContentPlanPromptParams): string {
-  const { brand, objective, periodDays } = params;
+  const { brand, objective, periodDays, brandKnowledge } = params;
 
-  const brandContext = buildBrandContext(brand);
+  const brandContext = buildFullBrandContext(brand, brandKnowledge);
 
   // Determinar range de ideias conforme o período
   let ideasRange: string;

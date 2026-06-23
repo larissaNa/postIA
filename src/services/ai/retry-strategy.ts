@@ -11,6 +11,26 @@ export const DEFAULT_RETRY_CONFIG: RetryConfig = {
 };
 
 /**
+ * Configuração de retry para geração de banco de ideias.
+ * Timeout de 90s devido à quantidade de ideias geradas (10-50).
+ */
+export const IDEA_BANK_RETRY_CONFIG: RetryConfig = {
+  maxAttempts: 3,
+  timeoutMs: 90000,
+  backoffMs: [1000, 2000, 4000],
+};
+
+/**
+ * Configuração de retry para planejamento inteligente.
+ * Timeout de 180s devido à complexidade da geração de calendário de 30 dias.
+ */
+export const PLANNING_RETRY_CONFIG: RetryConfig = {
+  maxAttempts: 3,
+  timeoutMs: 180000,
+  backoffMs: [2000, 4000, 8000],
+};
+
+/**
  * Executa uma operação assíncrona com retry e exponential backoff.
  *
  * - Máximo de 3 tentativas

@@ -11,6 +11,12 @@ import {
   LogOut,
   Menu,
   X,
+  Images,
+  Film,
+  Lightbulb,
+  RefreshCw,
+  ListOrdered,
+  BrainCircuit,
 } from 'lucide-react';
 import { useUserRole } from '../../viewmodels/useUserRole';
 import { useAuth } from '../../viewmodels/useAuth';
@@ -18,9 +24,15 @@ import { useAuth } from '../../viewmodels/useAuth';
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/brands', label: 'Marcas', icon: Palette },
-  { to: '/content/generate', label: 'Gerar Conteúdo', icon: Sparkles },
+  { to: '/content/generate', label: 'Gerar Post', icon: Sparkles },
+  { to: '/content/carousels/generate', label: 'Gerar Carrossel', icon: Images },
+  { to: '/content/stories/generate', label: 'Gerar Stories', icon: Film },
+  { to: '/content/ideas', label: 'Banco de Ideias', icon: Lightbulb },
+  { to: '/content/rewrite', label: 'Reescrever', icon: RefreshCw },
   { to: '/content/library', label: 'Biblioteca', icon: Library },
+  { to: '/queue', label: 'Fila de Geração', icon: ListOrdered },
   { to: '/planning', label: 'Planejamento', icon: FileText },
+  { to: '/planning/smart', label: 'Planejamento IA', icon: BrainCircuit },
   { to: '/calendar', label: 'Calendário', icon: CalendarDays },
 ];
 
@@ -72,7 +84,10 @@ export function MobileNav() {
                 const Icon = item.icon;
                 const isActive =
                   location.pathname === item.to ||
-                  (item.to !== '/dashboard' && location.pathname.startsWith(item.to));
+                  (item.to !== '/dashboard' &&
+                    item.to !== '/planning' &&
+                    item.to !== '/content/generate' &&
+                    location.pathname.startsWith(item.to));
 
                 return (
                   <li key={item.to}>

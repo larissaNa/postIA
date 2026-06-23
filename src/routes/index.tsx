@@ -8,12 +8,20 @@ import { RegisterPage } from '../views/auth/RegisterPage';
 import { ResetPasswordPage } from '../views/auth/ResetPasswordPage';
 import { BrandsListPage } from '../views/brands/BrandsListPage';
 import { BrandFormPage } from '../views/brands/BrandFormPage';
+import { BrandKnowledgePage } from '../views/brands/BrandKnowledgePage';
 import { ContentPlanningPage } from '../views/planning/ContentPlanningPage';
 import { PlanDetailPage } from '../views/planning/PlanDetailPage';
+import { SmartPlanningPage } from '../views/planning/SmartPlanningPage';
 import { CalendarPage } from '../views/calendar/CalendarPage';
 import { ContentGenerationPage } from '../views/content/ContentGenerationPage';
 import { ContentLibraryPage } from '../views/content/ContentLibraryPage';
 import { PostDetailPage } from '../views/content/PostDetailPage';
+import { CarouselGenerationPage } from '../views/content/CarouselGenerationPage';
+import { StoryGenerationPage } from '../views/content/StoryGenerationPage';
+import { IdeaBankPage } from '../views/content/IdeaBankPage';
+import { RewriteContentPage } from '../views/content/RewriteContentPage';
+import { ContentVersionHistoryPage } from '../views/content/ContentVersionHistoryPage';
+import { GenerationQueuePage } from '../views/queue/GenerationQueuePage';
 import { AdminUsersPage as AdminUsersPageView } from '../views/admin/AdminUsersPage';
 
 // Placeholder para páginas ainda não implementadas
@@ -77,6 +85,26 @@ export const router = createBrowserRouter([
             element: <ContentGenerationPage />,
           },
           {
+            path: '/content/carousels/generate',
+            element: <CarouselGenerationPage />,
+          },
+          {
+            path: '/content/stories/generate',
+            element: <StoryGenerationPage />,
+          },
+          {
+            path: '/content/ideas',
+            element: <IdeaBankPage />,
+          },
+          {
+            path: '/content/rewrite',
+            element: <RewriteContentPage />,
+          },
+          {
+            path: '/content/:contentType/:contentId/versions',
+            element: <ContentVersionHistoryPage />,
+          },
+          {
             path: '/content/library',
             element: <ContentLibraryPage />,
           },
@@ -85,8 +113,20 @@ export const router = createBrowserRouter([
             element: <PostDetailPage />,
           },
           {
+            path: '/brands/:brandId/knowledge',
+            element: <BrandKnowledgePage />,
+          },
+          {
+            path: '/queue',
+            element: <GenerationQueuePage />,
+          },
+          {
             path: '/planning',
             element: <ContentPlanningPage />,
+          },
+          {
+            path: '/planning/smart',
+            element: <SmartPlanningPage />,
           },
           {
             path: '/planning/:id',

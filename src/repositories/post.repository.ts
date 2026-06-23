@@ -92,21 +92,27 @@ export class PostRepository implements IPostRepository {
       throw new Error('Usuário não autenticado');
     }
 
+    const insertData: Record<string, unknown> = {
+      brand_id: post.brandId,
+      user_id: user.id,
+      title: post.title,
+      caption: post.caption,
+      cta: post.cta,
+      hashtags: post.hashtags,
+      visual_suggestion: post.visualSuggestion,
+      platform: post.platform,
+      content_type: post.contentType,
+      topic: post.topic,
+      status: post.status,
+    };
+
+    if (post.rewrittenFromId) {
+      insertData.rewritten_from_id = post.rewrittenFromId;
+    }
+
     const { data, error } = await supabase
       .from('posts')
-      .insert({
-        brand_id: post.brandId,
-        user_id: user.id,
-        title: post.title,
-        caption: post.caption,
-        cta: post.cta,
-        hashtags: post.hashtags,
-        visual_suggestion: post.visualSuggestion,
-        platform: post.platform,
-        content_type: post.contentType,
-        topic: post.topic,
-        status: post.status,
-      })
+      .insert(insertData)
       .select()
       .single();
 
